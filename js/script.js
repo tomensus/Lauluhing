@@ -282,22 +282,46 @@ if (orderForm) {
   // field sits below it, both above the keyboard. Larger screens keep the
   // question centred.
   const isPhone = window.matchMedia('(max-width: 720px)');
+  let keyboardTimer = null;
+
+  function opensKeyboard(step) {
+    return step.dataset.required === 'true' &&
+      Boolean(step.querySelector('input[type="text"]:not(.chip-other-input), input[type="email"], textarea'));
+  }
 
   function scrollWizardIntoView() {
+    clearTimeout(keyboardTimer);
     const activeStep = steps[current];
-    const target = activeStep.querySelector('.wizard-question') || activeStep;
-    target.scrollIntoView({ behavior: 'smooth', block: isPhone.matches ? 'start' : 'center' });
+    const question = activeStep.querySelector('.wizard-question') || activeStep;
+    if (isPhone.matches && opensKeyboard(activeStep)) {
+      // Keyboard is about to open: question to the top, field under it.
+      question.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    // No keyboard (optional or button questions): show the whole form card,
+    // progress bar and buttons included, in the middle of the screen.
+    const headerHeight = document.querySelector('.site-header')?.offsetHeight || 0;
+    if (orderForm.offsetHeight <= window.innerHeight - headerHeight - 24) {
+      const rect = orderForm.getBoundingClientRect();
+      const free = window.innerHeight - headerHeight - rect.height;
+      const top = window.scrollY + rect.top - headerHeight - free / 2;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    } else {
+      question.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   // When a field gets focus on a phone, the browser scrolls just enough to
   // show the field and the keyboard can push the question out of view. Put the
   // question back at the top once the keyboard has finished opening.
-  let keyboardTimer = null;
   function keepQuestionVisible() {
     if (!isPhone.matches) return;
     clearTimeout(keyboardTimer);
     keyboardTimer = setTimeout(() => {
-      const question = steps[current].querySelector('.wizard-question');
+      // Only if the visitor is still typing in this step's field.
+      const step = steps[current];
+      if (!step.contains(document.activeElement)) return;
+      const question = step.querySelector('.wizard-question');
       if (question) question.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 350);
   }
