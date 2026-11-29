@@ -560,6 +560,9 @@ section{ position: relative; z-index:1; padding: 96px 0; }
   .header-cta.open-actions .btn-small{ display:inline-flex; }
   .example-grid{ grid-template-columns: 1fr; }
   .hero-badge{ display:none; }
+  /* Less empty space between the header and the hero text on phones */
+  .hero{ padding: 28px 0 56px; }
+  .hero h1{ margin-top: 14px; }
   .footer-links{ grid-template-columns: 1fr; }
   .order-form{ padding: 22px 18px; gap: 14px; }
   /* Phones: get straight to the form - the intro text pushed it below the fold */
