@@ -277,16 +277,40 @@ if (orderForm) {
     if (target) target.focus({ preventScroll: true });
   }
 
+  // Phones: once the keyboard is open there's only room for about half the
+  // screen, so the question goes to the top (just under the header) and the
+  // field sits below it, both above the keyboard. Larger screens keep the
+  // question centred.
+  const isPhone = window.matchMedia('(max-width: 720px)');
+
   function scrollWizardIntoView() {
-    // Center the question itself (not the whole step or card) in the
-    // viewport. Centering a taller element - the whole card, or a step
-    // with a lot of content - can push its own
-    // heading above the visible area on a short phone screen, so we
-    // target just the question text, which is always small.
     const activeStep = steps[current];
     const target = activeStep.querySelector('.wizard-question') || activeStep;
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.scrollIntoView({ behavior: 'smooth', block: isPhone.matches ? 'start' : 'center' });
   }
+
+  // When a field gets focus on a phone, the browser scrolls just enough to
+  // show the field and the keyboard can push the question out of view. Put the
+  // question back at the top once the keyboard has finished opening.
+  let keyboardTimer = null;
+  function keepQuestionVisible() {
+    if (!isPhone.matches) return;
+    clearTimeout(keyboardTimer);
+    keyboardTimer = setTimeout(() => {
+      const question = steps[current].querySelector('.wizard-question');
+      if (question) question.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 350);
+  }
+  orderForm.querySelectorAll('.wizard-step input, .wizard-step textarea').forEach((field) => {
+    field.addEventListener('focus', keepQuestionVisible);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const active = document.activeElement;
+      if (active && orderForm.contains(active) && active.matches('input, textarea')) keepQuestionVisible();
+    });
+  }
+
 
   backBtn.addEventListener('click', () => {
     if (current > 0) {
