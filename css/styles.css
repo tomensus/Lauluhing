@@ -345,7 +345,7 @@ section{ position: relative; z-index:1; padding: 96px 0; }
   height: 6px; border-radius: 999px; background: var(--cream-2); overflow:hidden; margin-bottom: 10px;
 }
 .wizard-progress-fill{
-  height:100%; width: 11.11%; border-radius: 999px;
+  height:100%; width: 14.29%; border-radius: 999px;
   background: var(--accent);
   transition: width .3s ease;
 }
@@ -401,6 +401,15 @@ section{ position: relative; z-index:1; padding: 96px 0; }
   background: var(--white); border: 1px solid var(--line); color: var(--ink); font-size: 15px;
 }
 .order-summary strong{ font-family: var(--font-display); font-size: 20px; }
+.order-reassure{ margin: -8px 0 20px; font-size: 13px; text-align:center; }
+
+/* Seasonal promo bar above the header */
+.promo-bar{
+  position: relative; z-index: 51;
+  background: var(--ink-fixed); color: #e6e9ef;
+  text-align:center; font-size: 14px; font-weight:600; padding: 9px 16px; line-height:1.4;
+}
+.promo-bar a{ color: #ffffff; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; white-space: nowrap; }
 
 .wizard-nav{ display:flex; gap: 14px; margin-top: 32px; }
 .wizard-nav .btn{ padding: 17px 32px; font-size: 16px; }
@@ -553,6 +562,11 @@ section{ position: relative; z-index:1; padding: 96px 0; }
   .hero-badge{ display:none; }
   .footer-links{ grid-template-columns: 1fr; }
   .order-form{ padding: 22px 18px; gap: 14px; }
+  /* Phones: get straight to the form - the intro text pushed it below the fold */
+  .order-copy > p:not(.section-eyebrow), .order-list{ display:none; }
+  .order-copy h2{ margin-bottom: 0; }
+  .promo-bar{ font-size: 13px; }
+  .wizard-step textarea[rows="3"]{ min-height: 0; }
   .wizard-step-label{ font-size: 11px; margin-bottom: 16px; }
   .wizard-steps{ min-height: 180px; }
   .wizard-question{ font-size: 19px; margin-bottom: 6px; }
