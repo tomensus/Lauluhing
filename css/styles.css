@@ -183,7 +183,7 @@ p{ margin:0 0 1em; color: var(--ink-soft); line-height:1.65; }
 /* ---------- Hero ---------- */
 .hero{
   position: relative; z-index:1;
-  padding: 72px 0 96px;
+  padding: 36px 0 64px;
   background: radial-gradient(1200px 600px at 80% -10%, var(--cream-2), transparent 60%);
 }
 .hero-inner{
