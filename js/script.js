@@ -221,15 +221,15 @@ if (orderForm) {
         return document.getElementById('field-person-name').value.trim() !== '';
       case 2:
         return document.getElementById('field-character').value.trim() !== '';
-      case 5: {
+      case 4: {
         const group = document.getElementById('chipGenre');
         if (!group.dataset.value) return false;
         if (group.dataset.value === 'muu') return document.getElementById('genreOther').value.trim() !== '';
         return true;
       }
-      case 6:
+      case 5:
         return Boolean(document.getElementById('chipVoice').dataset.value);
-      case 8:
+      case 6:
         return (
           document.getElementById('field-your-name').value.trim() !== '' &&
           isValidEmail(document.getElementById('field-email').value.trim())
@@ -321,8 +321,16 @@ if (orderForm) {
       // Only if the visitor is still typing in this step's field.
       const step = steps[current];
       if (!step.contains(document.activeElement)) return;
+      // First field: question at the top with the field under it. A field
+      // further down (steps with several fields): centre that field instead,
+      // so it isn't pushed under the keyboard.
+      const fields = step.querySelectorAll('input[type="text"]:not(.chip-other-input), input[type="email"], textarea');
       const question = step.querySelector('.wizard-question');
-      if (question) question.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (document.activeElement === fields[0] && question) {
+        question.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        document.activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }, 350);
   }
   orderForm.querySelectorAll('.wizard-step input, .wizard-step textarea').forEach((field) => {

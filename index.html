@@ -135,6 +135,8 @@
 
 <div class="noise-overlay" aria-hidden="true"></div>
 
+<div class="promo-bar" id="promoBar">🎄 Jõulukink jõuab õigeks ajaks – laul valmib 24 tunniga. <a href="#order">Telli nüüd</a></div>
+
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a href="#top" class="logo">
@@ -381,7 +383,7 @@
       <div class="order-copy">
         <p class="section-eyebrow">Alusta siit</p>
         <h2>Jaga oma lugu - meie teeme ülejäänu</h2>
-        <p>Telli personaalne laul otse siit - vasta paarile lühikesele küsimusele üks korraga, ja vormista tellimus kohe siin.</p>
+        <p>Telli personaalne laul otse siit - vasta 7 lühikesele küsimusele (umbes 2 minutit) ja vormista tellimus kohe siin.</p>
         <ul class="order-list">
           <li>💬 Vasta küsimustele oma tempos, samm-sammult</li>
           <li>🎼 Vali muusikastiil ja hääl, mis sobib hetkega</li>
@@ -405,7 +407,7 @@
         <div class="wizard-progress">
           <div class="wizard-progress-fill" id="wizardProgressFill"></div>
         </div>
-        <p class="wizard-step-label" id="wizardStepLabel">Samm 1/9</p>
+        <p class="wizard-step-label" id="wizardStepLabel">Samm 1/7</p>
 
         <div class="wizard-steps">
 
@@ -437,17 +439,23 @@
           </div>
 
           <div class="wizard-step" data-step="3" hidden>
-            <p class="wizard-question">Mis on teie erilised ühised hetked?</p>
-            <textarea id="field-moments" name="hetked" rows="4" placeholder="Kirjuta siia... (valikuline)"></textarea>
+            <p class="wizard-question">Lisa detaile, mis teevad laulu eriliseks</p>
+            <p class="wizard-hint">Kõik on valikuline – mida rohkem kirjutad, seda isikupärasem laul.</p>
+            <div class="form-row">
+              <label for="field-moments">Teie erilised ühised hetked</label>
+              <textarea id="field-moments" name="hetked" rows="3" placeholder="Nt esimene kohtumine, ühine reis, naljakas juhtum..."></textarea>
+            </div>
+            <div class="form-row">
+              <label for="field-message">Isiklik sõnum talle</label>
+              <textarea id="field-message" name="sonum" rows="3" placeholder="Mida tahaksid talle öelda või mille eest tänada?"></textarea>
+            </div>
+            <div class="form-row">
+              <label for="field-extra">Midagi veel?</label>
+              <input type="text" id="field-extra" name="lisada" placeholder="Nt sõnad või hüüdnimi, mis peab laulus olema">
+            </div>
           </div>
 
-          <div class="wizard-step" data-step="4" hidden>
-            <p class="wizard-question">Mõni isiklik sõnum...</p>
-            <p class="wizard-hint">Mida tahaksid talle öelda, kuid pole kunagi täielikult välja öelnud? Mille eest tahaksid teda tänada? Mis on see üks asi südamest, mida tahad talle edasi anda?</p>
-            <textarea id="field-message" name="sonum" rows="4" placeholder="Kirjuta siia... (valikuline)"></textarea>
-          </div>
-
-          <div class="wizard-step" data-step="5" data-required="true" hidden>
+          <div class="wizard-step" data-step="4" data-required="true" hidden>
             <p class="wizard-question">Mis žanri soovid? <span class="required-star">*</span></p>
             <div class="chip-group" id="chipGenre">
               <button type="button" class="chip-option" data-value="Pop">Pop</button>
@@ -465,7 +473,7 @@
             <input type="text" class="chip-other-input" id="genreOther" placeholder="Kirjuta soovitud žanr..." hidden>
           </div>
 
-          <div class="wizard-step" data-step="6" data-required="true" hidden>
+          <div class="wizard-step" data-step="5" data-required="true" hidden>
             <p class="wizard-question">Mis häält soovid? <span class="required-star">*</span></p>
             <div class="chip-group" id="chipVoice">
               <button type="button" class="chip-option" data-value="Meeshääl">Meeshääl</button>
@@ -474,16 +482,11 @@
             </div>
           </div>
 
-          <div class="wizard-step" data-step="7" hidden>
-            <p class="wizard-question">Endal midagi lisada?</p>
-            <p class="wizard-hint">Ükskõik mida.</p>
-            <textarea id="field-extra" name="lisada" rows="4" placeholder="Kirjuta siia... (valikuline)"></textarea>
-          </div>
-
-          <div class="wizard-step" data-step="8" data-required="true" hidden>
+          <div class="wizard-step" data-step="6" data-required="true" hidden>
             <p class="wizard-question">Kuhu saadame valmis laulu?</p>
             <p class="wizard-hint">Seda kasutame sinu tellimuse kinnitamiseks ja valmis laulu saatmiseks. Järgmisena suundud turvalisele makselehele.</p>
             <p class="order-summary"><span>Personaalne laul</span><strong>29,95€</strong></p>
+            <p class="order-reassure">🔒 Turvaline makse · 💬 Parandused tasuta</p>
             <div class="form-row">
               <label for="field-your-name">Sinu nimi</label>
               <input type="text" id="field-your-name" name="sinu_nimi" placeholder="Nt Kadri Tamm">
