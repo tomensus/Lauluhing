@@ -193,6 +193,15 @@ if (orderForm) {
     field.addEventListener('input', refreshNav);
   });
 
+  // Enter in a one-line field moves on, like pressing "Edasi".
+  orderForm.querySelectorAll('input[type="text"], input[type="email"]').forEach((field) => {
+    field.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (!nextBtn.disabled) nextBtn.click();
+    });
+  });
+
   function isValidEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   }
@@ -255,6 +264,19 @@ if (orderForm) {
     });
   }
 
+  // On required questions that need typing, put the cursor in the (first
+  // empty) field right away so the customer can just start writing. Optional
+  // questions are left alone. Runs inside the click handler, so phones open
+  // the keyboard too.
+  function focusRequiredField() {
+    const step = steps[current];
+    if (step.dataset.required !== 'true') return;
+    const fields = Array.from(step.querySelectorAll('input[type="text"], input[type="email"], textarea'))
+      .filter((f) => !f.hidden && !f.classList.contains('chip-other-input'));
+    const target = fields.find((f) => f.value.trim() === '') || fields[0];
+    if (target) target.focus({ preventScroll: true });
+  }
+
   function scrollWizardIntoView() {
     // Center the question itself (not the whole step or card) in the
     // viewport. Centering a taller element - the whole card, or a step
@@ -271,6 +293,7 @@ if (orderForm) {
       current -= 1;
       showStep(current);
       scrollWizardIntoView();
+      focusRequiredField();
     }
   });
 
@@ -285,6 +308,7 @@ if (orderForm) {
       current += 1;
       showStep(current);
       scrollWizardIntoView();
+      focusRequiredField();
       return;
     }
 
