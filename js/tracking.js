@@ -50,27 +50,33 @@
     }
   };
 
+  // A small bar at the bottom was mostly ignored (no choice = no pixel), so
+  // the question is a dialog over the page that needs an answer. Both answers
+  // are one tap and equally visible.
   function showBanner() {
-    const banner = document.createElement('div');
-    banner.className = 'cookie-banner';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Küpsiste nõusolek');
-    banner.innerHTML =
-      '<p>Kasutame küpsiseid, et mõõta reklaamide tõhusust ja lehte paremaks teha. ' +
+    const overlay = document.createElement('div');
+    overlay.className = 'cookie-overlay';
+    overlay.innerHTML =
+      '<div class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">' +
+      '<p class="cookie-title" id="cookieTitle">🍪 Küpsised</p>' +
+      '<p>Kasutame küpsiseid, et mõõta reklaamide tõhusust ja teha lehte paremaks. ' +
       'Kas lubad seda?</p>' +
       '<div class="cookie-actions">' +
-      '<button type="button" class="btn btn-ghost btn-small" data-consent="no">Keeldun</button>' +
-      '<button type="button" class="btn btn-primary btn-small" data-consent="yes">Nõustun</button>' +
+      '<button type="button" class="btn btn-ghost" data-consent="no">Keeldun</button>' +
+      '<button type="button" class="btn btn-primary" data-consent="yes">Nõustun</button>' +
+      '</div>' +
       '</div>';
-    banner.addEventListener('click', (e) => {
+    overlay.addEventListener('click', (e) => {
       const choice = e.target.closest('[data-consent]');
       if (!choice) return;
       saveConsent(choice.dataset.consent);
-      banner.remove();
+      overlay.remove();
+      document.documentElement.classList.remove('cookie-open');
       if (choice.dataset.consent === 'yes') loadPixel();
       else pending = [];
     });
-    document.body.appendChild(banner);
+    document.documentElement.classList.add('cookie-open');
+    document.body.appendChild(overlay);
   }
 
   const consent = readConsent();
