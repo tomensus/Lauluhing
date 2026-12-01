@@ -50,15 +50,18 @@
 <script>
   // Purchase conversion for Meta. Stripe redirects here with
   // ?session_id={CHECKOUT_SESSION_ID}; it doubles as the event ID and keeps a
-  // page reload from counting the same purchase twice.
+  // page reload from counting the same purchase twice. Only a real Stripe
+  // Checkout session id (cs_live_... / cs_test_...) counts, so opening /aitah
+  // directly (tests, bookmarks, shared links) never reports a fake purchase.
   (function () {
     var params = new URLSearchParams(window.location.search);
     var sessionId = params.get('session_id') || '';
-    var key = 'lh-purchase-' + (sessionId || 'no-session');
-    try { if (sessionId && localStorage.getItem(key)) return; } catch (e) {}
+    if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId)) return;
+    var key = 'lh-purchase-' + sessionId;
+    try { if (localStorage.getItem(key)) return; } catch (e) {}
     window.lhTrack('Purchase', { value: 29.95, currency: 'EUR', content_name: 'Personaalne laul' },
-      { eventID: sessionId || undefined, keepUntilConsent: true });
-    try { if (sessionId) localStorage.setItem(key, '1'); } catch (e) {}
+      { eventID: sessionId, keepUntilConsent: true });
+    try { localStorage.setItem(key, '1'); } catch (e) {}
   })();
 </script>
 <!-- Cloudflare Web Analytics (cookieless, counts all visitors) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e74aedf8864f43558aa770143034fcec"}'></script><!-- End Cloudflare Web Analytics -->
