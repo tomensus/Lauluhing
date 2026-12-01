@@ -374,6 +374,11 @@ if (orderForm) {
     if (email) stripeUrl.searchParams.set('prefilled_email', email);
     window.lhTrack?.('InitiateCheckout', { value: 29.95, currency: 'EUR', content_name: ORDER.name },
       { eventID: referenceInput.value });
+    // Remember that this visitor went to pay, so the thank-you page can report
+    // the purchase even if Stripe's redirect doesn't carry a session id.
+    try {
+      localStorage.setItem('lh-checkout', JSON.stringify({ ref: referenceInput.value, at: Date.now() }));
+    } catch (e) { /* private mode */ }
     // Best-effort: don't let a failed/slow form submission block payment.
     submitToNetlify().catch(() => {}).finally(() => {
       window.location.href = stripeUrl.toString();
