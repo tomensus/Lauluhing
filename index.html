@@ -70,6 +70,7 @@
       "provider": { "@id": "https://lauluhing.com/#organization" },
       "areaServed": "EE",
       "inLanguage": "et",
+      "availableLanguage": ["et", "en", "fi", "ru", "de"],
       "priceRange": "29.95€",
       "description": "Personaalne ja isikupärane laul, mis luuakse sinu jagatud loo, mälestuste ja sõnumi põhjal - sobib kingituseks sünnipäevaks, pulmaks, aastapäevaks või muuks eriliseks hetkeks.",
       "offers": {
@@ -112,6 +113,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Loome laule paljudes stiilides - pop, akustiline, ballaad, rahvamuusika, hip-hop ja rohkemgi. Räägi meile oma eelistustest ja leiame sobiva stiili."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mis keeltes laule teete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teeme laule eesti, inglise, soome, vene ja saksa keeles. Keele saad valida tellimusvormis."
       }
     },
     {
@@ -368,6 +377,7 @@
         <ul class="pricing-features">
           <li>Originaalne laul sinu loo põhjal</li>
           <li>Sõnad + meloodia, sina valid stiili ja hääle</li>
+          <li>Eesti, inglise, soome, vene või saksa keeles</li>
           <li>Kiire tarne – valmis 24 tunni jooksul</li>
           <li>Kõrgkvaliteetne MP3 fail e-postiga</li>
           <li>Väiksemad parandused tasuta</li>
@@ -404,6 +414,7 @@
         <input type="hidden" name="kellele" id="hiddenKellele">
         <input type="hidden" name="zanr" id="hiddenGenre">
         <input type="hidden" name="haal" id="hiddenVoice">
+        <input type="hidden" name="keel" id="hiddenLanguage" value="Eesti">
         <input type="hidden" name="pakett" id="hiddenPackage">
         <input type="hidden" name="hind" id="hiddenPrice">
         <!-- Matches this Netlify submission to its Stripe payment (sent to Stripe as client_reference_id) -->
@@ -485,6 +496,14 @@
               <button type="button" class="chip-option" data-value="Naishääl">Naishääl</button>
               <button type="button" class="chip-option" data-value="Vahet pole">Vahet pole</button>
             </div>
+            <p class="wizard-subquestion">Mis keeles laul olema peab?</p>
+            <div class="chip-group" id="chipLanguage" data-value="Eesti">
+              <button type="button" class="chip-option is-selected" data-value="Eesti">Eesti</button>
+              <button type="button" class="chip-option" data-value="Inglise">Inglise</button>
+              <button type="button" class="chip-option" data-value="Soome">Soome</button>
+              <button type="button" class="chip-option" data-value="Vene">Vene</button>
+              <button type="button" class="chip-option" data-value="Saksa">Saksa</button>
+            </div>
           </div>
 
           <div class="wizard-step" data-step="6" data-required="true" hidden>
@@ -537,6 +556,15 @@
           </button>
           <div class="faq-answer">
             <p>Loome laule paljudes stiilides - pop, akustiline, ballaad, rahvamuusika, hip-hop ja rohkemgi. Räägi meile oma eelistustest ja leiame sobiva stiili.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            Mis keeltes laule teete?
+            <span class="faq-chevron">⌄</span>
+          </button>
+          <div class="faq-answer">
+            <p>Teeme laule eesti, inglise, soome, vene ja saksa keeles. Keele saad valida tellimusvormis.</p>
           </div>
         </div>
         <div class="faq-item">
