@@ -365,6 +365,7 @@ section{ position: relative; z-index:1; padding: 96px 0; }
   color: var(--ink); margin: 0 0 8px;
 }
 .required-star{ color: var(--accent-dark); }
+.wizard-subquestion{ font-weight:700; font-size: 16px; color: var(--ink); margin: 26px 0 12px; }
 .wizard-hint{ font-size: 15px; color: var(--ink-soft); margin: 0 0 20px; }
 
 .wizard-step input[type="text"],

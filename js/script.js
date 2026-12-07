@@ -146,6 +146,7 @@ if (orderForm) {
     chipKellele: { hiddenId: 'hiddenKellele', otherId: 'kelleleOther' },
     chipGenre: { hiddenId: 'hiddenGenre', otherId: 'genreOther' },
     chipVoice: { hiddenId: 'hiddenVoice', otherId: null },
+    chipLanguage: { hiddenId: 'hiddenLanguage', otherId: null },
   };
 
   function syncHiddenField(group) {
